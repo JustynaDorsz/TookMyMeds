@@ -28,13 +28,19 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      # Without the signing password the app is still compiled, as a check,
+      # but nothing is published: an APK signed with another key could not
+      # be installed over the real one.
       - name: Check the signing password
+        id: key
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then
-            echo "::error::Add the repository secret ANDROID_KEYSTORE_PASSWORD (Settings, Secrets and variables, Actions)."
-            exit 1
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Compiled only, nothing published. Add the repository secret ANDROID_KEYSTORE_PASSWORD (Settings, Secrets and variables, Actions)."
+          else
+            echo "signed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build the APK
@@ -43,11 +49,13 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Name the APK
+        if: steps.key.outputs.signed == 'true'
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk TookMyMeds.apk
           echo "${{ github.run_number }}" > version.txt
 
       - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.signed == 'true'
         with:
           name: TookMyMeds-apk
           path: TookMyMeds.apk
@@ -55,6 +63,7 @@ jobs:
       # A release gives the APK a permanent download link:
       # https://github.com/<owner>/TookMyMeds/releases/latest/download/TookMyMeds.apk
       - name: Publish the APK as a release
+        if: steps.key.outputs.signed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
