@@ -1,8 +1,8 @@
 # TookMyMeds
 
-A home-screen circle for Android. It is red until you tap it, then green with a tick. Every night at 4:00 it turns red again.
+A home-screen pill for Android. It is red until you tap it, then green with a tick. Every night at 4:00 it turns red again.
 
-Tapping the widget does not open the app. The app itself shows the same circle larger, with Undo for a tap made by mistake. Nothing is sent anywhere; the only thing stored is the time of the last tap, on the phone.
+Tapping the widget does not open the app. The app itself shows the same pill larger, with Undo for a tap made by mistake. Nothing is sent anywhere; the only thing stored is the time of the last tap, on the phone.
 
 ## Install
 

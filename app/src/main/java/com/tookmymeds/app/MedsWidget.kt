@@ -11,7 +11,7 @@ import android.os.Build
 import android.widget.RemoteViews
 
 /**
- * The home-screen circle. Red until it is tapped, then green; red again at 4:00.
+ * The home-screen pill. Red until it is tapped, then green; red again at 4:00.
  * Tapping it does not open the app.
  */
 class MedsWidget : AppWidgetProvider() {

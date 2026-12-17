@@ -1,7 +1,7 @@
 package com.tookmymeds.app
 
 object Config {
-    /** The hour (0-23, phone time) at which the circle turns red again. */
+    /** The hour (0-23, phone time) at which the pill turns red again. */
     const val RESET_HOUR = 4
 
     const val RED = 0xFFE5484D.toInt()

@@ -12,7 +12,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 
-/** A larger view of the circle, with Undo for a tap made by mistake. */
+/** A larger view of the pill, with Undo for a tap made by mistake. */
 class MainActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
@@ -58,7 +58,7 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.headline).text = if (taken) "Taken" else "Not taken yet"
         val reset = "Resets every night at " + Config.RESET_HOUR + ":00."
         findViewById<TextView>(R.id.detail).text =
-            if (taken) "Marked at " + Meds.clock(Store(this).takenAt) + ". " + reset else "Tap the circle when you take them. $reset"
+            if (taken) "Marked at " + Meds.clock(Store(this).takenAt) + ". " + reset else "Tap the pill when you take them. $reset"
         findViewById<View>(R.id.undo).visibility = if (taken) View.VISIBLE else View.GONE
 
         val update = findViewById<TextView>(R.id.update)
