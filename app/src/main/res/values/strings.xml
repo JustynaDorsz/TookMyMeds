@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TookMyMeds</string>
+    <string name="widget_description">Red until you tap it, then green. Turns red again every night at 4:00.</string>
+</resources>
